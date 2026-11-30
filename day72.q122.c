@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char line[100];
+
+    fp = fopen("info.txt", "r");
+
+    if(fp == NULL)
+    {
+        printf("Error! File could not be opened.");
+        return 1;
+    }
+
+    printf("Contents of info.txt:\n");
+
+    while(fgets(line, sizeof(line), fp) != NULL)
+    {
+        printf("%s", line);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
